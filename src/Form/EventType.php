@@ -15,7 +15,9 @@ class EventType extends AbstractType
         $builder
             ->add('title')
             ->add('description')
-            ->add('beginDate')
+            ->add('beginDate', null, [
+                'widget' => 'single_text',
+            ])
             ->add('place')
             ->add('isPublished')
             ->add('maxCapacity')

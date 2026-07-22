@@ -30,4 +30,23 @@ final class EventController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+    #[Route('/event/details/{slug}', name: 'app_event_show')]
+    public function show(IEventServices $eventService, string $slug): Response
+    {
+        $event = $eventService->findBySlug($slug);
+
+        return $this->render('event/show_event.html.twig', [
+            'event' => $event,
+        ]);
+    }
+
+    #[Route('/event/list', name: 'app_event_list')]
+    public function list(IEventServices $eventService): Response
+    {
+        $events = $eventService->findAll();
+
+        return $this->render('event/list_events.html.twig', [
+            'events' => $events,
+        ]);
+    }
 }

@@ -27,7 +27,7 @@ interface IEventServices
      */
     public function findBySlug(string $slug): ?Event;
     /**
-     * Find all events.
+     * Find all published events.
      */
     public function findAll(): array;
     /**

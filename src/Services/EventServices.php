@@ -6,13 +6,16 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Interfaces\IEventServices;
 use App\Entity\Event;
 use App\Entity\Category;
+use App\Helper\Helper;
+use App\Repository\EventRepository;
 
 final class EventServices implements IEventServices
 {
-    public function __construct(private readonly EntityManagerInterface $em) {}
+    public function __construct(private readonly EntityManagerInterface $em, private readonly EventRepository $er) {}
 
     public function create(Event $event): void
     {
+        $event->setSlug(Helper::generateSlug($event->getTitle()));
         $this->em->persist($event);
         $this->em->flush();
     }
@@ -31,16 +34,17 @@ final class EventServices implements IEventServices
 
     public function findBySlug(string $slug): ?Event
     {
-        return new Event(); // Placeholder return
+        $event = $this->er->findOneBy(['slug' => $slug]);
+        return $event;
     }
 
     public function findAll(): array
     {
-        return []; // Placeholder return
+        return $this->er->findAll();
     }
 
     public function findByCategory(Category $category): array
     {
-        return []; // Placeholder return
+        return $this->er->findBy(['category' => $category]);
     }
 }

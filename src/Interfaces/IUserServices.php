@@ -4,7 +4,7 @@ namespace App\Interfaces;
 
 use App\Entity\User;
 
-interface IUserService
+interface IUserServices
 {
     /**
      * Create a new user.

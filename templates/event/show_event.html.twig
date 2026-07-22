@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}SecurEvent - Détails de l'événement
+{% endblock %}
+
+{% block body %}
+	<div class="card d-flex flex-column justify-content-center align-items-center">
+		<div class="card-header">
+			<h1>Détails de l'événement</h1>
+		</div>
+	</div>
+	<div class="card-body d-flex justify-content-center align-items-center">
+		<h2>{{ event.title }}</h2>
+		<p>{{ event.description }}</p>
+		<p>{{ event.beginDate|date('d/m/Y H:i') }}</p>
+		<p>{{ event.place }}</p>
+		<p>{{ event.category.name }}</p>
+		<p>{{ event.maxCapacity }}</p>
+	</div>
+	<div class="card-footer">
+		<a href="{{ path('app_list_event') }}">Retour</a>
+	</div>
+{% endblock %}

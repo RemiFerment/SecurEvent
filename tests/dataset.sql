@@ -5,10 +5,10 @@ INSERT INTO category (id, label) VALUES
 (3, 'Gouvernance, Risques & Conformité');
 
 -- mdp = "password"
-INSERT INTO user (id, email, password,is_verified, roles, firstname, lastname, created_at) VALUES
-(1, 'admin@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_ADMIN"]', 'Alice', 'Dupont', '2026-01-10 09:00:00'),
-(2, 'jean.martin@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_ORGANIZER"]', 'Jean', 'Martin', '2026-02-15 14:30:00'),
-(3, 'sophie.bernard@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_USER"]', 'Sophie', 'Bernard', '2026-03-01 11:15:00');
+INSERT INTO user (email, password,is_verified, roles, firstname, lastname, created_at) VALUES
+('admin@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_ADMIN"]', 'Alice', 'Dupont', '2026-01-10 09:00:00'),
+('jean.martin@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_ORGANIZER"]', 'Jean', 'Martin', '2026-02-15 14:30:00'),
+('sophie.bernard@securevent.fr', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',0, '["ROLE_USER"]', 'Sophie', 'Bernard', '2026-03-01 11:15:00');
 
 INSERT INTO event (id, title, description, begin_date, place, is_published, max_capacity, category_id, slug) VALUES
 (1, 'Introduction au Pentest Web', 'Découvrez les bases des tests d''intrusion sur les applications web : OWASP Top 10, failles courantes et outils.', '2026-09-10', 'Paris - Palais des Congrès', 1, 80, 1, 'introduction-au-pentest-web'),

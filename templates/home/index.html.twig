@@ -5,9 +5,56 @@
 
 {% block body %}
 
-	<div class="container mt-5 gap-3 d-flex flex-column align-items-center justify-content-center">
-		<h1>Bienvenue sur SecurEvent</h1>
-		<a href="{{ path('app_event_create') }}" class="btn btn-primary">Créer un événement</a>
-		<a href="{{ path('app_event_list') }}" class="btn btn-primary">Voir la liste des événements</a>
+
+	<div class="card-header bg-dark text-white">
+		<h1 class="my-3 text-center">Bienvenue sur SecurEvent</h1>
 	</div>
+
+	<p class="text-center">Découvrez et participez à nos événements de cybersécurité !</p>
+	<div class="text-center mt-4">
+		<a href="{{ path('app_event_list') }}" class="btn btn-primary btn-lg">
+			<i class="bi bi-calendar-event me-2"></i>
+			Voir les événements</a>
+	</div>
+
+	<div class="container mt-5">
+		<div class="row">
+			<div class="col-md-12">
+				<h2 class="mb-4">À propos de SecurEvent</h2>
+				<p class="lead">SecurEvent est une plateforme dédiée à l'organisation et la gestion d'événements de cybersécurité. Notre mission est de connecter les professionnels, les étudiants et les passionnés de sécurité informatique autour d'événements de qualité.</p>
+			</div>
+		</div>
+
+		<div class="row mt-5">
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<i class="bi bi-shield-check" style="font-size: 2.5rem; color: #0d6efd;"></i>
+						<h5 class="card-title mt-3">Sécurisé</h5>
+						<p class="card-text">Accédez à des événements vérifiés et sécurisés dans l'univers de la cybersécurité.</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<i class="bi bi-people" style="font-size: 2.5rem; color: #0d6efd;"></i>
+						<h5 class="card-title mt-3">Communauté</h5>
+						<p class="card-text">Rejoignez une communauté d'experts et de professionnels passionnés par la cybersécurité.</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<i class="bi bi-lightning" style="font-size: 2.5rem; color: #0d6efd;"></i>
+						<h5 class="card-title mt-3">Innovation</h5>
+						<p class="card-text">Découvrez les dernières tendances et innovations en matière de sécurité informatique.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
 {% endblock %}

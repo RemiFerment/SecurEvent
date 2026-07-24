@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+{% block title %}SecurEvent - Détails de l'événement
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-md-8">
+				<div class="card">
+					<div class="card-header bg-primary text-white">
+						<h1 class="mb-0">Détails de l'événement</h1>
+					</div>
+					{% if event is not null %}
+						<div class="card-body">
+							<h2 class="card-title text-primary mb-3">{{ event.title }}</h2>
+							<dl class="row">
+								<dt class="col-sm-3">Description:</dt>
+								<dd class="col-sm-9">{{ event.description }}</dd>
+								
+								<dt class="col-sm-3">Date & Heure:</dt>
+								<dd class="col-sm-9"><strong>{{ event.beginDate|date('d/m/Y H:i') }}</strong></dd>
+								
+								<dt class="col-sm-3">Lieu:</dt>
+								<dd class="col-sm-9">{{ event.place }}</dd>
+								
+								<dt class="col-sm-3">Catégorie:</dt>
+								<dd class="col-sm-9"><span class="badge bg-info">{{ event.category ? event.category.label : 'N/A' }}</span></dd>
+								
+								<dt class="col-sm-3">Capacité max:</dt>
+								<dd class="col-sm-9"><span class="badge bg-success">{{ event.maxCapacity }}</span></dd>
+							</dl>
+						</div>
+					{% else %}
+						<div class="card-body">
+							<div class="alert alert-warning" role="alert">
+								Aucun événement trouvé.
+							</div>
+						</div>
+					{% endif %}
+					<div class="card-footer">
+						<a href="{{ path('app_event_list') }}" class="btn btn-secondary">
+							<i class="bi bi-arrow-left"></i> Retour
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

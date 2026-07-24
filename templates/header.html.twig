@@ -1,0 +1,32 @@
+<header class="border-bottom border-secondary shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase letter-spacing-1" href="{{ path('app_home') }}"><img src="{{ asset('resources/dessin.svg') }}" alt="SecurEvent" width="64" height="64"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="main-navigation">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_event_list') }}">Evenements</a></li>
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_profile') }}">Profil</a></li>
+                    {% endif %}
+                    
+                    {% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_dashboard') }}">Admin</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_event_create') }}">Creer un evenement</a></li>
+                    {% endif %}
+                </ul>
+                <div class="d-flex flex-column flex-lg-row gap-2">
+                    {% if app.user %}
+                        <a class="btn btn-outline-light" href="{{ path('app_logout') }}">Deconnexion</a>
+                    {% else %}
+                        <a class="btn btn-outline-light" href="{{ path('app_login') }}">Connexion</a>
+                        <a class="btn btn-primary" href="{{ path('app_register') }}">Inscription</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

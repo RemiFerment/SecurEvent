@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BakcOffice - Ajouter une catégorie
+{% endblock %}
+
+{% block body %}
+	<h1>Ajouter une catégorie</h1>
+
+	{{ form(form) }}
+
+		<a href="{{ path('app_home') }}">Retour</a>
+	{% endblock %}

@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Controller;
-
+use Doctrine\DBAL\ConnectionException;
 use App\Entity\Event;
 use App\Form\EventType;
 use App\Interfaces\IEventServices;
@@ -9,10 +9,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class EventController extends AbstractController
 {
+
     #[Route('/event/create', name: 'app_event_create')]
+    #[IsGranted('ROLE_ORGANIZER')]
     public function create(Request $r, IEventServices $eventService): Response
     {
         $event = new Event();
@@ -30,6 +33,7 @@ final class EventController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
     #[Route('/event/details/{slug}', name: 'app_event_show')]
     public function show(IEventServices $eventService, string $slug): Response
     {
@@ -43,7 +47,14 @@ final class EventController extends AbstractController
     #[Route('/event/list', name: 'app_event_list')]
     public function list(IEventServices $eventService): Response
     {
-        $events = $eventService->findAll();
+        $events = [];
+        try {
+            $events = $eventService->findAll();
+        } catch (ConnectionException $e) {
+            $this->addFlash('danger', 'Impossible de se connecter à la base de données : ' . $e->getMessage());
+        } catch (\Exception $e) {
+            $this->addFlash('danger', 'Une erreur est survenue lors de la récupération des événements : ' . $e->getMessage());
+        }
 
         return $this->render('event/list_events.html.twig', [
             'events' => $events,

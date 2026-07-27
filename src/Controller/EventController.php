@@ -60,4 +60,11 @@ final class EventController extends AbstractController
             'events' => $events,
         ]);
     }
+
+    #[Route('/event/publish/{id}' , name:'app_event_publish')]
+    public function togglePublish(IEventServices $eventService, Event $event): Response
+    {
+        $eventService->togglePublish($event);
+        return $this->redirectToRoute('app_event_list');
+     }
 }

@@ -34,4 +34,11 @@ interface IEventServices
      * Find events by their category.
      */
     public function findByCategory(Category $category): array;
+    /**
+     * Toggle the published status of an event.
+     *
+     * @param Event $event
+     * @return void
+     */
+    public function togglePublish(Event $event): void;
 }

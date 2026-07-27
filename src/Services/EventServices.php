@@ -47,4 +47,11 @@ final class EventServices implements IEventServices
     {
         return $this->er->findBy(['category' => $category]);
     }
+
+    public function togglePublish(Event $event): void
+    {
+        $event->setIsPublished(!$event->isPublished());
+        $this->em->persist($event);
+        $this->em->flush();
+    }
 }
